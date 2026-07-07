@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Dev | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#3b82f6',
+                            DEFAULT: '#2563eb',
+                            dark: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 antialiased">
+
+    <header class="fixed top-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">
+                &lt;Alex.Dev /&gt;
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-brand transition-colors font-medium">Home</a>
+                <a href="#about" class="hover:text-brand transition-colors font-medium">About</a>
+                <a href="#projects" class="hover:text-brand transition-colors font-medium">Projects</a>
+                <a href="#contact" class="hover:text-brand transition-colors font-medium">Contact</a>
+                
+                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:ring-2 hover:ring-slate-300 dark:hover:ring-slate-600 transition-all">
+                    <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-4 md:hidden">
+                <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-700 dark:text-slate-300 focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-3 shadow-lg">
+            <a href="#home" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Home</a>
+            <a href="#about" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">About</a>
+            <a href="#projects" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Projects</a>
+            <a href="#contact" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Contact</a>
+        </div>
+    </header>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 mb-6">
+                Available for freelance & full-time roles
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-6">
+                Building Beautiful, High-Performance <br>
+                <span class="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">Web Experiences</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                Hi, I'm Alex. I specialize in craft-oriented frontend development, turning complex UI mockups into pixel-perfect, accessible, and ultra-fast web applications.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 bg-brand hover:bg-brand-dark text-white font-medium rounded-lg shadow-lg shadow-blue-500/20 transition-all text-center">
+                    View My Work
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 font-medium rounded-lg transition-all text-center">
+                    Let's Chat
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white dark:bg-slate-850 border-y border-slate-100 dark:border-slate-800/50 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative bg-slate-100 dark:bg-slate-800 rounded-2xl p-8 aspect-video sm:aspect-square flex flex-col justify-between border border-slate-200 dark:border-slate-700">
+                        <div class="flex justify-between items-start">
+                            <i data-lucide="terminal" class="w-10 h-10 text-brand"></i>
+                            <span class="text-sm font-mono text-slate-400">est. 2021</span>
+                        </div>
+                        <div>
+                            <p class="font-mono text-sm text-brand mb-2">// Driven by passion</p>
+                            <h3 class="text-2xl font-bold tracking-tight">Writing clean code to deliver exceptional user experiences.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight mb-6">About Me</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                        I am a Frontend Developer with a deep appreciation for UI design systems and modular architecture. I bridge the gap between rigorous engineering standards and delightful aesthetics.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Whether it's optimizing layout rendering speeds, crafting state management architectures, or designing intuitive micro-interactions, I treat code as a craft.
+                    </p>
+
+                    <h4 class="text-sm font-semibold tracking-wider uppercase text-slate-400 mb-4">Core Technology Stack</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">React / Next.js</span>
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">TypeScript</span>
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">HTML5 & CSS3</span>
+                        <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-md text-sm font-medium">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-slate-50 dark:bg-slate-900 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">Selected Work</h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-xl">A curated collection of projects exploring frontend architectures, design solutions, and performance upgrades.</p>
+                </div>
+                <div class="flex items-center gap-2 mt-6 md:mt-0 overflow-x-auto pb-2 md:pb-0">
+                    <button class="project-filter-btn px-4 py-1.5 text-sm font-medium rounded-full bg-brand text-white" data-filter="all">All</button>
+                    <button class="project-filter-btn px-4 py-1.5 text-sm font-medium rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" data-filter="app">Web Apps</button>
+                    <button class="project-filter-btn px-4 py-1.5 text-sm font-medium rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" data-filter="ui">UI/UX</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="app">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center p-6 text-white">
+                        <i data-lucide="layers" class="w-16 h-16 opacity-40"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand uppercase tracking-wider">Web App</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Enterprise Dashboard Portal</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">A complex, responsive operational dashboard leveraging advanced state synchronization and server-side cache invalidation strategies.</p>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">React</span>
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">Tailwind</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm font-medium">
+                            <a href="#" class="inline-flex items-center gap-1 text-brand hover:underline">Live Demo <i data-lucide="external-link" class="w-4 h-4"></i></a>
+                            <a href="#" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:underline">Code <i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="ui">
+                    <div class="h-48 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center p-6 text-white">
+                        <i data-lucide="palette" class="w-16 h-16 opacity-40"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand uppercase tracking-wider">UI / UX</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">E-Commerce Component Kit</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">An atomic, fully customizable UI kit prioritizing rigorous modern web accessibility guidelines (WCAG 2.1 AA).</p>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">CSS Grid</span>
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">A11y</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm font-medium">
+                            <a href="#" class="inline-flex items-center gap-1 text-brand hover:underline">Live Demo <i data-lucide="external-link" class="w-4 h-4"></i></a>
+                            <a href="#" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:underline">Code <i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="app">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center p-6 text-white">
+                        <i data-lucide="cpu" class="w-16 h-16 opacity-40"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand uppercase tracking-wider">Web App</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Real-time Markdown Workspace</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">A distraction-free developer markdown platform integrating direct local storage syncing and complex parser handling.</p>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">Next.js</span>
+                            <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded">MDX</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm font-medium">
+                            <a href="#" class="inline-flex items-center gap-1 text-brand hover:underline">Live Demo <i data-lucide="external-link" class="w-4 h-4"></i></a>
+                            <a href="#" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:underline">Code <i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-white dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800/50 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold tracking-tight mb-4">Get In Touch</h2>
+                <p class="text-slate-600 dark:text-slate-400">Have an ambitious project blueprint, or looking to add an energetic engineer to your roster? Shoot me a message!</p>
+            </div>
+
+            <div class="max-w-xl mx-auto">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand dark:focus:ring-brand/50 transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand dark:focus:ring-brand/50 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Message</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand dark:focus:ring-brand/50 transition-all resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-brand hover:bg-brand-dark text-white font-medium rounded-lg transition-all flex items-center justify-center gap-2 shadow-md">
+                        <span>Send Message</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+                
+                <div id="toast-success" class="hidden mt-4 p-4 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/50 flex items-center gap-3">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+                    <p class="text-sm font-medium">Message caught successfully! I'll get back to you shortly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 py-12 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <p class="text-sm">&copy; 2026 Alex Dev. Built with Tailwind CSS.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-brand transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-brand transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-brand transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide SVG Icons inside DOM
+        lucide.createIcons();
+
+        // 1. Theme Configuration Logic (Dark/Light mode system preference check)
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const storedThemeSetting = localStorage.getItem('theme');
+        
+        if (storedThemeSetting === 'dark' || (!storedThemeSetting && systemPrefersDark)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        const handleThemeToggle = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        document.getElementById('theme-toggle').addEventListener('click', handleThemeToggle);
+        document.getElementById('theme-toggle-mobile').addEventListener('click', handleThemeToggle);
+
+        // 2. Mobile Responsive Menu Controller
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isMenuOpen = mobileMenu.classList.toggle('hidden');
+            // Update Icon asset according to state toggle
+            menuIcon.setAttribute('data-lucide', isMenuOpen ? 'menu' : 'x');
+            lucide.createIcons();
+        });
+
+        // Close mobile dropdown menu frame when links are activated
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // 3. Portfolio Mix/Filter Core Engine
+        const filterButtons = document.querySelectorAll('.project-filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Adjust Active Styling on buttons
+                filterButtons.forEach(b => b.className = 'project-filter-btn px-4 py-1.5 text-sm font-medium rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700');
+                btn.className = 'project-filter-btn px-4 py-1.5 text-sm font-medium rounded-full bg-brand text-white';
+
+                const targetFilter = btn.getAttribute('data-filter');
+
+                // Filter structural nodes via layout classes
+                projectCards.forEach(card => {
+                    if (targetFilter === 'all' || card.getAttribute('data-category') === targetFilter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Contact Form Validation Interceptor & Simulated Pipeline Success Display
+        const form = document.getElementById('contact-form');
+        const toast = document.getElementById('toast-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Collect Form Values
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            console.log('Intercepted Form Submission Payload:', formData);
+            
+            // Show Success Notification Framework Banner
+            toast.classList.remove('hidden');
+            form.reset();
+
+            // Clear framework notification timer
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
